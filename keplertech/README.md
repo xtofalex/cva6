@@ -1,99 +1,153 @@
-# CVA6 with Kepler-Formal (status: blocked by kepler-formal#335)
+# Formal equivalence checking of CVA6 commits with Kepler-Formal
 
-Is CVA6 a good candidate for [Kepler-Formal](https://github.com/keplertech/kepler-formal)
-and kepler-formal-action? Method, as in the other studies: SEC of the latest version
-against itself, then each recent commit against its parent, to see whether the tool
-would have told something useful about past changes.
+**Status:** incomplete. The tool currently checks only part of the core's outputs, because
+of a tool bug ([kepler-formal#335](https://github.com/keplertech/kepler-formal/issues/335)).
 
-Design: unmodified CVA6 (fork of upstream, HEAD `f6a6b9d5b`, 2026-12-01), top
-`cva6_example_obi` (the lint/Spyglass top), target **`cv32a65x`** (superscalar
-RV32IMCB+Zcb, M-mode only, 8 PMP entries, OBI memory, no MMU/S/U/H/A/F/Zcmp/Zcmt/debug;
-the configuration that reached TRL5 at `cv32a60x-v6.0.0`). File list: the target's own
-`Flist.cva6`, flattened (232 files). Reset: 3 cycles `rst_ni=0`.
+## The question
 
-## Status
+[CVA6](https://github.com/openhwgroup/cva6) is one RISC-V core RTL, built into many
+configurations (*targets*). Most commits change a feature that only some targets have:
+the hypervisor, the MMU, the FPU, a cache. For a given target, a question that review
+and simulation answer only indirectly is:
 
-| Check | Result | Log |
-|---|---|---|
-| Elaboration (naja SV frontend) | 232 files, **0 errors, 0 unsupported constructs**; ~40 s per design | `results/*/naja_sv_diagnostics.log` |
-| Latest vs latest, kepler-formal `main` `3f1648b` (Release) | **602/1041 outputs proved, 439 skipped**; 135 s, 2.6 GB | `results/head_vs_head_cv32a65x_kfmain` |
-| Same, earlier binary (Debug, `3f1648b` + #333 WIP) | identical result; 916 s, 1.9 GB | `results/head_vs_head_cv32a65x` |
-| 18 commits vs parent | all partial (602 or 650/1041), **no counterexample**, including the 4 expected to differ | `results/hist_*` |
+> **Does this commit change the behaviour of my configuration at all?**
 
-**The 1041 outputs:** 778 bits `noc_req_o` (OBI memory request), 257 `cvxif_req_o`,
-4 `dcls_alarm_o`, 2 `rvfi_probes_o` (RVFI is a 1-bit `logic` at this top).
+[Kepler-Formal](https://github.com/keplertech/kepler-formal) is an open-source
+equivalence checker. Its *sequential equivalence check* (SEC) takes two versions of a
+design, starts both from reset, and tries to **prove** that their outputs are identical
+on every clock cycle, for every possible input sequence. For each output, the result is
+one of:
 
-**The 439 skipped outputs** (312 `noc_req_o`, 127 `cvxif_req_o`) all come from one
-state bit, `mem_q[0].sbe.ex.valid` of the scoreboard (`core/scoreboard.sv:319-328`),
-whose input kepler-formal reports as "iso has no drivers during cloud expansion". In
-the naja netlist that bit is driven and its whole fan-in cone (9625 cells) has no
-undriven net: the driver is lost inside kepler-formal. Reported as
-[kepler-formal#335](https://github.com/keplertech/kepler-formal/issues/335);
-details in [`kf_issues/sb_d_nodriver/REPRO.md`](kf_issues/sb_d_nodriver/REPRO.md).
+- **proved**: the two versions can never differ on this output;
+- **counterexample**: an input sequence that makes them differ, i.e. a behaviour change;
+- **skipped / inconclusive**: the tool could not decide.
 
-## History: each commit vs its parent, `cv32a65x`
+Applied to a commit and its parent, SEC answers the question above: everything proved
+means the commit does not change that configuration; a counterexample shows how it does.
 
-Expectations written in `commits.txt` before running. Binary: Debug, `3f1648b` + #333
-WIP (same skip behaviour as `main`, see above); about 15 min per run (Release: ~2.5 min).
+This directory tries that on recent CVA6 history, and records what works and what does not.
 
-| Commit | Date | Change | Expected on cv32a65x | Result |
+## Setup
+
+- **Design:** unmodified CVA6, `main` at `f6a6b9d5b` (2026-12-01), with its submodules.
+- **Configuration:** `cv32a65x`, the superscalar 32-bit embedded core maintained by Thales:
+  RV32IMC with bit manipulation (B) and Zcb, machine mode only, 8 PMP entries (physical
+  memory protection), OBI memory bus, no caches. It has **no** MMU, no supervisor/user
+  modes, no hypervisor, no atomics (A), no FPU, no Zcmp/Zcmt, no debug module.
+- **Top module:** `cva6_example_obi`, the one CVA6's own lint flow uses for this target.
+  Its outputs are the memory requests (`noc_req_o`, 778 bits), the coprocessor
+  interface (`cvxif_req_o`, 257 bits), alarms (`dcls_alarm_o`, 4 bits) and a 2-bit
+  verification port: 1041 output bits in total.
+- **Sources:** the target's own file list (`config/target/cv32a65x/Flist.cva6`, 232 files).
+- **Reset:** 3 cycles with `rst_ni` low, then free inputs.
+- **Tool:** Kepler-Formal `main` `3f1648b` (naja `cb142398`).
+
+## Results
+
+### Reading the design
+
+The 232 files load without any change: **0 errors, 0 unsupported constructs**, about
+40 s per version.
+
+### Latest version against itself
+
+Comparing a design with itself must prove every output. It does not:
+
+| | Outputs proved | Skipped | Time | Memory |
 |---|---|---|---|---|
-| `68f31ecb4` | 11-30 | abort cancelled slot-1 mult at mispredict | differs (superscalar) | 602 proved, no cex |
-| `ad99b0f6e` | 12-01 | flush after PMP CSR writes | differs (PMP) | 602 proved, no cex |
-| `00bb5e087` | 11-26 | PMP priority of unlocked entries in M-mode | differs (PMP) | 602 proved, no cex |
-| `03a9cd39f` | 10-13 | RVFI store data from the store access | differs on RVFI only | 650 proved, no cex |
-| `9a21a9310` | 11-26 | HARDWARE_ERROR only for a retiring load | ? | 602 proved, no cex |
-| `f6a6b9d5b` | 12-01 | HPDcache write-buffer timeout | equal (no HPDcache) | 602 proved, no cex |
-| `e8747559e` | 12-01 | HFENCE illegal in V=1 | equal (no H) | 602 proved, no cex |
-| `4e6e8b371` | 12-01 | misaligned LR exception code | equal (no A) | 602 proved, no cex |
-| `a8ba697c4` | 12-01 | page fault before PMP fault | equal (no MMU) | 602 proved, no cex |
-| `172187fb7` | 12-01 | MPRV/MPV translation | equal (no MMU, no U) | 602 proved, no cex |
-| `e8bcc633d` | 12-01 | stale JVT | equal (no Zcmt) | 602 proved, no cex |
-| `34f21833c` | 12-01 | LR checked as a load in MMU/PMP | equal (no A) | 602 proved, no cex |
-| `715ca9588` | 11-24 | fpu_wrap gating on FPU config | equal (no FPU) | 602 proved, no cex |
-| `b6b0319c0` | 11-24 | aes64ks1i rnum | equal (RV32) | 602 proved, no cex |
-| `0994825cb` | 11-24 | HLV/HSV/CBO fixed fields | equal (no H, no Zicbom) | 602 proved, no cex |
-| `a045ac6d3` | 10-19 | ALU operands through local signals | equal (refactor) | 650 proved, no cex |
-| `673e15b4d` | 10-16 | reset assignments of the load buffer | equal (refactor) | 650 proved, no cex |
-| `306db18c4` | 10-23 | remove accelerator dispatcher, unused ports | equal (dead logic) | 650 proved, no cex |
+| `f6a6b9d5b` vs `f6a6b9d5b` | **602 / 1041** | 439 | 135 s | 2.6 GB |
 
-**Reading:** no commit can be called equal or different yet. The changes expected to
-matter (PMP, mult abort) act on the memory requests, whose outputs are exactly the
-skipped ones; "no counterexample on the proved outputs" says nothing about them. The
-RVFI change cannot be seen at this top at all. Older commits (October) get 650
-outputs checked instead of 602: the skipped set depends on the version.
+All 439 skipped outputs (312 bits of `noc_req_o`, 127 of `cvxif_req_o`) depend on a
+single register bit: `mem_q[0].sbe.ex.valid` in the scoreboard
+(`core/scoreboard.sv:319-328`, the "exception valid" flag of entry 0). The tool reports
+that the logic feeding this bit has no driver ("iso has no drivers during cloud
+expansion") and drops every output that depends on it.
 
-## Assessment
+This is a bug in Kepler-Formal, not in CVA6: in the netlist the tool builds from the RTL,
+that bit is driven, and its whole input logic (9625 cells, back to registers and
+primary inputs) has no undriven signal. The driver is lost later, inside the tool.
+Reported as [kepler-formal#335](https://github.com/keplertech/kepler-formal/issues/335);
+notes in [`kf_issues/sb_d_nodriver/REPRO.md`](kf_issues/sb_d_nodriver/REPRO.md).
 
-- **Good candidate:** public, very active (186 RTL commits since September, 8 merged on
-  2026-12-01 alone), one RTL for many configurations, and most fixes touch features
-  absent from a given product. "Does this PR change `cv32a65x`?" is exactly the question
-  a kepler-formal-action check would answer, at ~2–3 min per comparison (Release).
-- **Not usable yet:** blocked by kepler-formal#335. Once fixed, rerun
-  `run_history.sh` unchanged.
-- **To add later:** a top that exposes RVFI (RVFI-only changes), other targets
-  (`cv32a60x`, `cv64a6_openpiton`), and the expected-equal commits on a target where the
-  feature is present (they must then differ).
+### 18 recent commits, each against its parent
 
-## Layout and reproduction
+For each commit, the expected outcome on `cv32a65x` was written down **before** running
+(`commits.txt`), from what the commit changes and what the configuration contains.
+
+| Commit | Date | Change | Expected on `cv32a65x` | Result |
+|---|---|---|---|---|
+| `68f31ecb4` | 2026-11-30 | abort a cancelled multiply in the second issue slot on a mispredict | **changes** (superscalar) | 602 proved, no counterexample |
+| `ad99b0f6e` | 2026-12-01 | flush the pipeline after a PMP register write | **changes** (has PMP) | 602 proved, no counterexample |
+| `00bb5e087` | 2026-11-26 | priority of unlocked PMP entries in machine mode | **changes** (has PMP) | 602 proved, no counterexample |
+| `03a9cd39f` | 2026-10-13 | store data reported on the verification port | changes the verification port only | 650 proved, no counterexample |
+| `9a21a9310` | 2026-11-26 | report a bus error only for a load that retires | unknown | 602 proved, no counterexample |
+| `f6a6b9d5b` | 2026-12-01 | HPDcache write-buffer timeout | unchanged (no cache) | 602 proved, no counterexample |
+| `e8747559e` | 2026-12-01 | HFENCE illegal in virtualised mode | unchanged (no hypervisor) | 602 proved, no counterexample |
+| `4e6e8b371` | 2026-12-01 | exception code of a misaligned LR | unchanged (no atomics) | 602 proved, no counterexample |
+| `a8ba697c4` | 2026-12-01 | page fault reported before a PMP fault | unchanged (no MMU) | 602 proved, no counterexample |
+| `172187fb7` | 2026-12-01 | MPRV/MPV address translation | unchanged (no MMU, no user mode) | 602 proved, no counterexample |
+| `e8bcc633d` | 2026-12-01 | stale JVT register after a CSR write | unchanged (no Zcmt) | 602 proved, no counterexample |
+| `34f21833c` | 2026-12-01 | LR checked as a load by MMU and PMP | unchanged (no atomics) | 602 proved, no counterexample |
+| `715ca9588` | 2026-11-24 | FPU decoding gated on the FPU configuration | unchanged (no FPU) | 602 proved, no counterexample |
+| `b6b0319c0` | 2026-11-24 | reserved field of `aes64ks1i` | unchanged (32-bit) | 602 proved, no counterexample |
+| `0994825cb` | 2026-11-24 | fixed fields of HLV/HSV and CBO instructions | unchanged (no hypervisor, no Zicbom) | 602 proved, no counterexample |
+| `a045ac6d3` | 2026-10-19 | ALU operands read through local signals | unchanged (refactoring) | 650 proved, no counterexample |
+| `673e15b4d` | 2026-10-16 | reset assignments of the load buffer | unchanged (refactoring) | 650 proved, no counterexample |
+| `306db18c4` | 2026-10-23 | remove the accelerator dispatcher and unused ports | unchanged (unused logic) | 650 proved, no counterexample |
+
+**What this shows: nothing yet, in either direction.**
+
+- The commits expected to change `cv32a65x` (PMP, multiply abort) act on which memory
+  requests the core issues. Those are exactly the outputs the bug above removes from the
+  check, so "no counterexample" on the remaining outputs says nothing about them.
+- For the same reason, the commits expected to leave `cv32a65x` unchanged cannot be
+  confirmed: 439 outputs are not checked.
+- The verification-port change (`03a9cd39f`) cannot be seen at this top, where the
+  verification port is only 2 bits wide.
+- Commits from October get 650 outputs checked instead of 602: how many outputs are lost
+  to the bug depends on the version.
+
+Runs took about 15 min each with a debug build of the tool; the release build takes
+about 2.5 min for the same comparison.
+
+## Next steps
+
+1. Once kepler-formal#335 is fixed, rerun the same 18 comparisons (`run_history.sh`,
+   unchanged). With all 1041 outputs checked, each commit gets a definite answer for
+   `cv32a65x`, and the predictions in the table can be confirmed or refuted.
+2. Use a top that exposes the full verification port (RVFI), so that changes visible
+   only there can be checked.
+3. Repeat on other targets (`cv32a60x`, `cv64a6_openpiton`), and check the commits
+   expected to leave `cv32a65x` unchanged on a target that has the feature: there,
+   they must show a counterexample.
+
+## Files and reproduction
 
 | Path | Content |
 |---|---|
-| `gen_flist.py <checkout> <target> <Flist> <out.f>` | flattens a CVA6 file list (env vars, nested `-F`) |
-| `prepare_rev.sh <rev> [target]` | worktree of a commit in `worktrees/` with its submodules (local clones), writes `cfg/<hash>_<target>.f` |
-| `run_sec.sh <name> <f1> <f2> [args]` | one SEC run; `results/<name>/run.log`, `status.txt` (command, version, time, memory); `KF=`, `CAP=`, `TOP=` |
-| `commits.txt`, `run_history.sh` | commit list with expectations; runs each commit vs its parent |
-| `naja_probe.py`, `cone_undriven.py` | najaeda probes: instance source and drivers; undriven nets in a fan-in cone |
-| `kf_issues/sb_d_nodriver/` | kepler-formal#335 notes and the reduced model `sb.sv` (proves fully) |
-| `tools/kepler-formal/` | Release build of kepler-formal `main` (not committed) |
+| `gen_flist.py <checkout> <target> <Flist> <out.f>` | flattens a CVA6 file list (expands `${CVA6_REPO_DIR}`, `${HPDCACHE_DIR}`, `${TARGET_CFG}`, inlines nested `-F` lists) |
+| `prepare_rev.sh <rev> [target]` | checks out a commit in `worktrees/` with its submodules and writes its file list `cfg/<hash>_<target>.f` |
+| `run_sec.sh <name> <f1> <f2> [args]` | one comparison; writes `results/<name>/run.log` and `status.txt` (command, tool version, time, memory, verdict). `KF=` tool binary, `CAP=` time limit in s, `TOP=` top module |
+| `commits.txt`, `run_history.sh` | the commit list with expected outcomes; runs each commit against its parent |
+| `naja_probe.py`, `cone_undriven.py` | netlist inspection scripts (najaeda) used to locate the bug: source line and drivers of a cell, undriven signals in the input logic of a register bit |
+| `kf_issues/sb_d_nodriver/` | notes for kepler-formal#335, and `sb.sv`, a small model of the scoreboard logic that the tool proves fully (it does not reproduce the bug) |
+| `results/` | one directory per comparison |
+
+Generated file lists (`cfg/*.f`), worktrees and the tool build (`tools/`) are not committed.
 
 ```sh
+cd keplertech
 python3 gen_flist.py .. cv32a65x Flist.cva6 cfg/head_cv32a65x.f
-KF=$PWD/tools/kepler-formal/build/src/bin/kepler-formal \
-  ./run_sec.sh head_vs_head_cv32a65x_kfmain cfg/head_cv32a65x.f cfg/head_cv32a65x.f
-./run_history.sh            # all of commits.txt, one at a time, CAP=3600 s each
+KF=<path to kepler-formal> ./run_sec.sh head_vs_head_cv32a65x_kfmain cfg/head_cv32a65x.f cfg/head_cv32a65x.f
+./run_history.sh        # all of commits.txt, one at a time, 1 h limit each
 ```
 
-najaeda scripts: `PYTHONPATH=<kepler-formal>/build/src/bin:<kepler-formal>/thirdparty/naja/src/najaeda`.
+The netlist scripts need najaeda on `PYTHONPATH`, for example the build shipped with
+Kepler-Formal: `<kepler-formal>/build/src/bin` and `<kepler-formal>/thirdparty/naja/src/najaeda`.
 
-**Compressed reports:** `boundary_terms.txt` and `skipped_no_driver_pos.txt` of each run are stored as `.xz`.
+**Results directories:** `head_vs_head_cv32a65x_kfmain` is the release build of
+Kepler-Formal `main`. `head_vs_head_cv32a65x` and `hist_*` used an earlier debug build of
+the same revision with an unmerged addition (counterexample reports,
+[kepler-formal#333](https://github.com/keplertech/kepler-formal/pull/333)); it skips
+exactly the same 439 outputs. Each run's `boundary_terms.txt` and
+`skipped_no_driver_pos.txt` are stored compressed (`.xz`).
