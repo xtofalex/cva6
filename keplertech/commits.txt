@@ -1,0 +1,22 @@
+# <commit> <expected on cv32a65x: EQ|DIFF|?> <why>   -- each commit vs its parent
+# cv32a65x: superscalar RV32IMCB+Zcb, M-mode only, 8 PMP entries, OBI (no caches),
+# no MMU/S/U/H/A/F/Zcmp/Zcmt/debug. Expectations written before running.
+# ordered: most telling first
+68f31ecb4 DIFF abort cancelled slot-1 mult at mispredict: superscalar
+f6a6b9d5b EQ   HPDcache write-buffer timeout: no HPDcache on OBI
+ad99b0f6e DIFF flush after PMP CSR writes: 8 PMP entries
+a045ac6d3 EQ   ALU operands through local signals: refactor
+03a9cd39f DIFF RVFI store data from the store access: rvfi_probes_o only
+00bb5e087 DIFF PMP priority of unlocked entries in M-mode: PMP, M-mode
+e8747559e EQ   HFENCE illegal in V=1: no hypervisor
+673e15b4d EQ   reset assignments of the load buffer: refactor
+9a21a9310 ?    HARDWARE_ERROR only for a retiring load response: OBI error response
+e8bcc633d EQ   stale JVT: no Zcmt
+4e6e8b371 EQ   misaligned LR exception code: no A extension
+a8ba697c4 EQ   page fault before PMP fault: no MMU
+172187fb7 EQ   MPRV/MPV translation: no MMU, no U
+34f21833c EQ   LR checked as a load in MMU/PMP: no A
+715ca9588 EQ   fpu_wrap gating on FPU config: no FPU
+b6b0319c0 EQ   aes64ks1i rnum: RV32, no Zkn
+0994825cb EQ   HLV/HSV/CBO fixed fields: no H, no Zicbom
+306db18c4 EQ   remove the accelerator dispatcher and unused ports: dead logic

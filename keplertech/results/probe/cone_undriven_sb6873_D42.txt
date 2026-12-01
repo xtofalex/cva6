@@ -1,0 +1,1 @@
+cone: 9625 cells, 23995 nets, 0 undriven input bits

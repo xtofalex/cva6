@@ -1,0 +1,7 @@
+worktrees/
+tools/
+results/**/*.v
+results/**/miter_log_*
+__pycache__/
+# generated file lists (absolute paths): gen_flist.py / prepare_rev.sh
+cfg/*.f

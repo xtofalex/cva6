@@ -1,0 +1,371 @@
+# SEC boundary terms report
+# Categories:
+# - top_input / top_output: original top-level interface terms.
+
+- design: design0
+  signal: clk_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: entry_o[0]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[10]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[11]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[12]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[13]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[14]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[15]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[16]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[17]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[1]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[2]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[3]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[4]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[5]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[6]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[7]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[8]
+  roles: [top_output]
+
+- design: design0
+  signal: entry_o[9]
+  roles: [top_output]
+
+- design: design0
+  signal: ex_cause_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: ex_cause_i[1]
+  roles: [top_input]
+
+- design: design0
+  signal: ex_cause_i[2]
+  roles: [top_input]
+
+- design: design0
+  signal: ex_cause_i[3]
+  roles: [top_input]
+
+- design: design0
+  signal: ex_timing_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: ex_valid_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: flush_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_pc_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_pc_i[1]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_pc_i[2]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_pc_i[3]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_pc_i[4]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_pc_i[5]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_pc_i[6]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_pc_i[7]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_ptr_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: issue_ptr_i[1]
+  roles: [top_input]
+
+- design: design0
+  signal: rd_sel_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: rd_sel_i[1]
+  roles: [top_input]
+
+- design: design0
+  signal: rst_ni[0]
+  roles: [top_input]
+
+- design: design0
+  signal: wb_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: wb_id_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: wb_id_i[1]
+  roles: [top_input]
+
+- design: design0
+  signal: x_acc_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: x_id_i[0]
+  roles: [top_input]
+
+- design: design0
+  signal: x_id_i[1]
+  roles: [top_input]
+
+- design: design1
+  signal: clk_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: entry_o[0]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[10]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[11]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[12]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[13]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[14]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[15]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[16]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[17]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[1]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[2]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[3]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[4]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[5]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[6]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[7]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[8]
+  roles: [top_output]
+
+- design: design1
+  signal: entry_o[9]
+  roles: [top_output]
+
+- design: design1
+  signal: ex_cause_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: ex_cause_i[1]
+  roles: [top_input]
+
+- design: design1
+  signal: ex_cause_i[2]
+  roles: [top_input]
+
+- design: design1
+  signal: ex_cause_i[3]
+  roles: [top_input]
+
+- design: design1
+  signal: ex_timing_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: ex_valid_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: flush_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_pc_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_pc_i[1]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_pc_i[2]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_pc_i[3]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_pc_i[4]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_pc_i[5]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_pc_i[6]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_pc_i[7]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_ptr_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: issue_ptr_i[1]
+  roles: [top_input]
+
+- design: design1
+  signal: rd_sel_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: rd_sel_i[1]
+  roles: [top_input]
+
+- design: design1
+  signal: rst_ni[0]
+  roles: [top_input]
+
+- design: design1
+  signal: wb_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: wb_id_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: wb_id_i[1]
+  roles: [top_input]
+
+- design: design1
+  signal: x_acc_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: x_id_i[0]
+  roles: [top_input]
+
+- design: design1
+  signal: x_id_i[1]
+  roles: [top_input]

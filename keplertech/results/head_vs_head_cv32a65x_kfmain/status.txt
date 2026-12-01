@@ -1,0 +1,6 @@
+cmd (cwd = results/head_vs_head_cv32a65x_kfmain): kepler-formal -sv -v sec --sv_design1_flist cfg/head_cv32a65x.f --sv_design1_top cva6_example_obi --sv_design2_flist cfg/head_cv32a65x.f --sv_design2_top cva6_example_obi --sec-reset-cycles 3 --sec-reset-port rst_ni=0 --report-skipped-pos 
+kepler-formal: kepler-formal version: 1.0.0 kepler-formal git hash: 3f1648b8981367ab5656c1d3a287421596e8c606 naja version: 0.7.33 naja git hash: cb142398 
+exit: 1  wall: 135 s  cpu: user 199.97 s, sys 5.24 s  peak RSS: 2612 MB
+[KeplerFormal.cpp:2830] SEC checked-output coverage: 57.83% (602/1041 covered/existing outputs).
+[KeplerFormal.cpp:2924] SEC partially proved equivalence at k = 1: 602/1041 outputs proved; remaining outputs are inconclusive.
+[KeplerFormal.cpp:2926] SEC verification did not prove all observed outputs.
