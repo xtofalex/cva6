@@ -1,0 +1,51 @@
+{
+  "top": "cva6_example_obi",
+  "candidate": "cand",
+  "versions": {
+    "najaeda": "0.8.12",
+    "kepler-formal": "1.4.0",
+    "naja-scope": "0.4.0",
+    "naja-schematic": "0.6.3",
+    "naja used by kepler-formal": "0.8.5 (652a8a8d)"
+  },
+  "targets": {
+    "summit_dammastock": {
+      "status": "partially_proved",
+      "bound": 0,
+      "seconds": 104.2,
+      "proven_outputs": 741,
+      "total_outputs": 1043,
+      "mismatches": [],
+      "not_covered": {
+        "opaque tc_sram_wrapper (shared TLB) in the cone": 302
+      }
+    },
+    "summit_dammastock_sramcut": {
+      "status": "error",
+      "bound": 0,
+      "seconds": 227.3,
+      "boundary": "4 tc_sram_wrapper instances cut in both designs",
+      "reason": "SEC lazy transition for design0 contains unpublished internal support v918448",
+      "note": "kepler-formal #341, reached in 3 min with the SRAMs cut"
+    },
+    "profile_perf32_obi": {
+      "status": "partially_proved",
+      "bound": 1,
+      "seconds": 2571.3,
+      "proven_outputs": 738,
+      "total_outputs": 1053,
+      "mismatches": [],
+      "not_covered": {
+        "undriven noc_req_o.obi_zcmt_req bits (RVZCMT=0, id_stage leaves ypb_zcmt_req_o undriven)": 83,
+        "rest: no reason given per output; the log also skips 64 internal points behind the out-of-range select at core/csr_regfile.sv:987 (X)": 232
+      }
+    },
+    "cv32a65x": {
+      "status": "error",
+      "bound": 0,
+      "seconds": 3285.0,
+      "reason": "SEC lazy transition for design0 contains unpublished internal support v1027809",
+      "note": "kepler-formal #341; also has the 83 undriven obi_zcmt_req bits"
+    }
+  }
+}

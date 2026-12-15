@@ -1,0 +1,23 @@
+{
+  "target": "cv32a65x",
+  "top": "cva6_example_obi",
+  "naja": "0.8.5 (652a8a8d)",
+  "undriven_bits_by_module": {
+    "cva6_pipeline": {
+      "dcls_to_common_o": 1
+    },
+    "id_stage": {
+      "ypb_zcmt_req_o": 130
+    },
+    "decoder": {
+      "instruction_o": 1
+    },
+    "issue_read_operands": {
+      "orig_instr_aes_bits": 6,
+      "dcls_common_regfile_ctrl_o": 1
+    },
+    "load_store_unit": {
+      "csr_hs_ld_st_inst_o": 1
+    }
+  }
+}

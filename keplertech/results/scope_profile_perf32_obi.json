@@ -1,0 +1,1146 @@
+{
+  "target": "profile_perf32_obi",
+  "top": "cva6_example_obi",
+  "lsu": [
+    "cva6_example_obi",
+    "i_cva6_top",
+    "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+    "i_cva6_pipeline",
+    "ex_stage_i",
+    "lsu_i"
+  ],
+  "be_i_fanout": {
+    "root": [
+      "cva6_example_obi",
+      "i_cva6_top",
+      "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+      "i_cva6_pipeline",
+      "ex_stage_i",
+      "lsu_i",
+      "be_i"
+    ],
+    "bit": null,
+    "kind": "net",
+    "label": "be_i",
+    "direction": "fanout",
+    "stop": "flops",
+    "seed": "net",
+    "seed_bits": 4,
+    "node_count": 6640,
+    "node_count_summed_over_bits": true,
+    "cell_count": 231,
+    "counts_by_kind": {
+      "internal": 5624,
+      "flop": 1008,
+      "root": 4,
+      "ports": 4
+    },
+    "frontier": {
+      "flop_count": 5,
+      "port_count": 4,
+      "blackbox_count": 0,
+      "flops": [
+        {
+          "path": [
+            "cva6_example_obi",
+            "i_cva6_top",
+            "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+            "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6_gen_obi_adapter_i_cva6_obi_adapter_subsystem",
+            "#2408"
+          ],
+          "kind": "instance",
+          "bit": null,
+          "label": "<#2408>",
+          "output_nets": [
+            "load_vphase_be_q[3]",
+            "load_vphase_be_q[2]",
+            "load_vphase_be_q[1]",
+            "load_vphase_be_q[0]"
+          ],
+          "model": "naja_dffrn__w4",
+          "pins": [
+            "D[0]",
+            "D[1]",
+            "D[2]",
+            "D[3]"
+          ],
+          "src": "../../core/cache_subsystem/cva6_obi_adapter_subsystem.sv:248-254"
+        },
+        {
+          "path": [
+            "cva6_example_obi",
+            "i_cva6_top",
+            "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+            "i_cva6_pipeline",
+            "ex_stage_i",
+            "lsu_i",
+            "i_load_unit",
+            "#1012"
+          ],
+          "kind": "instance",
+          "bit": null,
+          "label": "<#1012>",
+          "output_nets": [
+            "be_q[3]",
+            "be_q[2]",
+            "be_q[1]",
+            "be_q[0]"
+          ],
+          "model": "naja_dffrn__w4",
+          "pins": [
+            "D[0]",
+            "D[1]",
+            "D[2]",
+            "D[3]"
+          ],
+          "src": "../../core/load_unit.sv:487-509"
+        },
+        {
+          "path": [
+            "cva6_example_obi",
+            "i_cva6_top",
+            "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+            "i_cva6_pipeline",
+            "ex_stage_i",
+            "lsu_i",
+            "i_store_unit",
+            "#642"
+          ],
+          "kind": "instance",
+          "bit": null,
+          "label": "<#642>",
+          "output_nets": [
+            "st_be_q[3]",
+            "st_be_q[2]",
+            "st_be_q[1]",
+            "st_be_q[0]"
+          ],
+          "model": "naja_dffrn__w4",
+          "pins": [
+            "D[0]",
+            "D[1]",
+            "D[2]",
+            "D[3]"
+          ],
+          "src": "../../core/store_unit.sv:376-396"
+        },
+        {
+          "path": [
+            "cva6_example_obi",
+            "i_cva6_top",
+            "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+            "i_cva6_pipeline",
+            "ex_stage_i",
+            "lsu_i",
+            "i_store_unit",
+            "store_buffer_i",
+            "speculative_queue_q_mem"
+          ],
+          "kind": "instance",
+          "bit": null,
+          "label": "speculative_queue_q_mem",
+          "output_nets": [
+            "speculative_queue_q_mem_rdata_20[80]",
+            "speculative_queue_q_mem_rdata_20[79]",
+            "speculative_queue_q_mem_rdata_20[78]",
+            "speculative_queue_q_mem_rdata_20[77]",
+            "speculative_queue_q_mem_rdata_20[76]",
+            "speculative_queue_q_mem_rdata_20[75]",
+            "speculative_queue_q_mem_rdata_20[74]",
+            "speculative_queue_q_mem_rdata_20[73]"
+          ],
+          "model": "naja_mem__w81_d4_a2_r21_w11_rst_async_low",
+          "pins": [
+            "WDATA[173]",
+            "WDATA[174]",
+            "WDATA[175]",
+            "WDATA[176]",
+            "WDATA[254]",
+            "WDATA[255]",
+            "WDATA[256]",
+            "WDATA[257]",
+            "WDATA[335]",
+            "WDATA[336]",
+            "WDATA[337]",
+            "WDATA[338]",
+            "WDATA[416]",
+            "WDATA[417]",
+            "WDATA[418]",
+            "WDATA[419]",
+            "WDATA[497]",
+            "WDATA[498]",
+            "WDATA[499]",
+            "WDATA[500]",
+            "WDATA[578]",
+            "WDATA[579]",
+            "WDATA[580]",
+            "WDATA[581]",
+            "WDATA[659]",
+            "WDATA[660]",
+            "WDATA[661]",
+            "WDATA[662]",
+            "WDATA[740]",
+            "WDATA[741]",
+            "WDATA[742]",
+            "WDATA[743]",
+            "WDATA[821]",
+            "WDATA[822]",
+            "WDATA[823]",
+            "WDATA[824]"
+          ],
+          "src": "../../core/store_buffer.sv:118-164"
+        },
+        {
+          "path": [
+            "cva6_example_obi",
+            "i_cva6_top",
+            "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+            "i_cva6_pipeline",
+            "ex_stage_i",
+            "lsu_i",
+            "lsu_bypass_i",
+            "#400"
+          ],
+          "kind": "instance",
+          "bit": null,
+          "label": "<#400>",
+          "output_nets": [
+            "mem_q[239]",
+            "mem_q[238]",
+            "mem_q[237]",
+            "mem_q[236]",
+            "mem_q[235]",
+            "mem_q[234]",
+            "mem_q[233]",
+            "mem_q[232]"
+          ],
+          "model": "naja_dffrn__w240",
+          "pins": [
+            "D[0]",
+            "D[1]",
+            "D[2]",
+            "D[3]",
+            "D[4]",
+            "D[5]",
+            "D[6]",
+            "D[7]",
+            "D[8]",
+            "D[9]",
+            "D[10]",
+            "D[11]",
+            "D[12]",
+            "D[13]",
+            "D[14]",
+            "D[15]",
+            "D[16]",
+            "D[17]",
+            "D[18]",
+            "D[19]",
+            "D[20]",
+            "D[21]",
+            "D[22]",
+            "D[23]",
+            "D[24]",
+            "D[25]",
+            "D[26]",
+            "D[27]",
+            "D[28]",
+            "D[29]",
+            "D[30]",
+            "D[31]",
+            "D[32]",
+            "D[33]",
+            "D[34]",
+            "D[35]",
+            "D[36]",
+            "D[37]",
+            "D[38]",
+            "D[39]",
+            "D[40]",
+            "D[41]",
+            "D[42]",
+            "D[43]",
+            "D[44]",
+            "D[45]",
+            "D[46]",
+            "D[47]",
+            "D[48]",
+            "D[49]",
+            "D[50]",
+            "D[51]",
+            "D[52]",
+            "D[53]",
+            "D[54]",
+            "D[55]",
+            "D[56]",
+            "D[57]",
+            "D[58]",
+            "D[59]",
+            "D[60]",
+            "D[61]",
+            "D[62]",
+            "D[63]",
+            "D[64]",
+            "D[65]",
+            "D[66]",
+            "D[67]",
+            "D[68]",
+            "D[69]",
+            "D[70]",
+            "D[71]",
+            "D[72]",
+            "D[73]",
+            "D[74]",
+            "D[75]",
+            "D[76]",
+            "D[77]",
+            "D[78]",
+            "D[79]",
+            "D[80]",
+            "D[81]",
+            "D[82]",
+            "D[83]",
+            "D[84]",
+            "D[85]",
+            "D[86]",
+            "D[87]",
+            "D[88]",
+            "D[89]",
+            "D[90]",
+            "D[91]",
+            "D[92]",
+            "D[93]",
+            "D[94]",
+            "D[95]",
+            "D[96]",
+            "D[97]",
+            "D[98]",
+            "D[99]",
+            "D[100]",
+            "D[101]",
+            "D[102]",
+            "D[103]",
+            "D[104]",
+            "D[105]",
+            "D[106]",
+            "D[107]",
+            "D[108]",
+            "D[109]",
+            "D[110]",
+            "D[111]",
+            "D[112]",
+            "D[113]",
+            "D[114]",
+            "D[115]",
+            "D[116]",
+            "D[117]",
+            "D[118]",
+            "D[119]",
+            "D[120]",
+            "D[121]",
+            "D[122]",
+            "D[123]",
+            "D[124]",
+            "D[125]",
+            "D[126]",
+            "D[127]",
+            "D[128]",
+            "D[129]",
+            "D[130]",
+            "D[131]",
+            "D[132]",
+            "D[133]",
+            "D[134]",
+            "D[135]",
+            "D[136]",
+            "D[137]",
+            "D[138]",
+            "D[139]",
+            "D[140]",
+            "D[141]",
+            "D[142]",
+            "D[143]",
+            "D[144]",
+            "D[145]",
+            "D[146]",
+            "D[147]",
+            "D[148]",
+            "D[149]",
+            "D[150]",
+            "D[151]",
+            "D[152]",
+            "D[153]",
+            "D[154]",
+            "D[155]",
+            "D[156]",
+            "D[157]",
+            "D[158]",
+            "D[159]",
+            "D[160]",
+            "D[161]",
+            "D[162]",
+            "D[163]",
+            "D[164]",
+            "D[165]",
+            "D[166]",
+            "D[167]",
+            "D[168]",
+            "D[169]",
+            "D[170]",
+            "D[171]",
+            "D[172]",
+            "D[173]",
+            "D[174]",
+            "D[175]",
+            "D[176]",
+            "D[177]",
+            "D[178]",
+            "D[179]",
+            "D[180]",
+            "D[181]",
+            "D[182]",
+            "D[183]",
+            "D[184]",
+            "D[185]",
+            "D[186]",
+            "D[187]",
+            "D[188]",
+            "D[189]",
+            "D[190]",
+            "D[191]",
+            "D[192]",
+            "D[193]",
+            "D[194]",
+            "D[195]",
+            "D[196]",
+            "D[197]",
+            "D[198]",
+            "D[199]",
+            "D[200]",
+            "D[201]",
+            "D[202]",
+            "D[203]",
+            "D[204]",
+            "D[205]",
+            "D[206]",
+            "D[207]",
+            "D[208]",
+            "D[209]",
+            "D[210]",
+            "D[211]",
+            "D[212]",
+            "D[213]",
+            "D[214]",
+            "D[215]",
+            "D[216]",
+            "D[217]",
+            "D[218]",
+            "D[219]",
+            "D[220]",
+            "D[221]",
+            "D[222]",
+            "D[223]",
+            "D[224]",
+            "D[225]",
+            "D[226]",
+            "D[227]",
+            "D[228]",
+            "D[229]",
+            "D[230]",
+            "D[231]",
+            "D[232]",
+            "D[233]",
+            "D[234]",
+            "D[235]",
+            "D[236]",
+            "D[237]",
+            "D[238]",
+            "D[239]"
+          ],
+          "src": "../../core/lsu_bypass.sv:119-129"
+        }
+      ],
+      "ports": [
+        {
+          "port": [
+            "cva6_example_obi",
+            "noc_req_o"
+          ],
+          "path": [
+            "cva6_example_obi",
+            "noc_req_o"
+          ],
+          "bit": 468,
+          "kind": "term",
+          "term_id": 11,
+          "label": "noc_req_o[468]"
+        },
+        {
+          "port": [
+            "cva6_example_obi",
+            "noc_req_o"
+          ],
+          "path": [
+            "cva6_example_obi",
+            "noc_req_o"
+          ],
+          "bit": 467,
+          "kind": "term",
+          "term_id": 11,
+          "label": "noc_req_o[467]"
+        },
+        {
+          "port": [
+            "cva6_example_obi",
+            "noc_req_o"
+          ],
+          "path": [
+            "cva6_example_obi",
+            "noc_req_o"
+          ],
+          "bit": 466,
+          "kind": "term",
+          "term_id": 11,
+          "label": "noc_req_o[466]"
+        },
+        {
+          "port": [
+            "cva6_example_obi",
+            "noc_req_o"
+          ],
+          "path": [
+            "cva6_example_obi",
+            "noc_req_o"
+          ],
+          "bit": 465,
+          "kind": "term",
+          "term_id": 11,
+          "label": "noc_req_o[465]"
+        }
+      ],
+      "blackboxes": [],
+      "truncated": false
+    },
+    "counts_by_model": {
+      "naja_dffrn__w4": 3,
+      "naja_dffrn__w240": 1,
+      "naja_mem__w81_d4_a2_r21_w11_rst_async_low": 1
+    },
+    "cross_hierarchy": {
+      "root_subtree": [
+        "cva6_example_obi",
+        "i_cva6_top"
+      ],
+      "by_subtree": [
+        {
+          "path": [
+            "cva6_example_obi",
+            "i_cva6_top"
+          ],
+          "count": 5,
+          "examples": [
+            [
+              "cva6_example_obi",
+              "i_cva6_top",
+              "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+              "i_cva6_pipeline",
+              "ex_stage_i",
+              "lsu_i",
+              "lsu_bypass_i",
+              "#400"
+            ],
+            [
+              "cva6_example_obi",
+              "i_cva6_top",
+              "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+              "i_cva6_pipeline",
+              "ex_stage_i",
+              "lsu_i",
+              "i_store_unit",
+              "#642"
+            ],
+            [
+              "cva6_example_obi",
+              "i_cva6_top",
+              "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+              "i_cva6_pipeline",
+              "ex_stage_i",
+              "lsu_i",
+              "i_load_unit",
+              "#1012"
+            ]
+          ]
+        }
+      ],
+      "outside_root_subtree": {
+        "count": 0,
+        "subtrees": [],
+        "examples": []
+      }
+    },
+    "truncated": false,
+    "seed_status": "ok",
+    "note": null,
+    "seed_diagnostics": [
+      {
+        "bit": 3,
+        "driver_count": 1,
+        "load_count": 1,
+        "seed_status": "ok",
+        "note": null
+      },
+      {
+        "bit": 2,
+        "driver_count": 1,
+        "load_count": 1,
+        "seed_status": "ok",
+        "note": null
+      },
+      {
+        "bit": 1,
+        "driver_count": 1,
+        "load_count": 1,
+        "seed_status": "ok",
+        "note": null
+      },
+      {
+        "bit": 0,
+        "driver_count": 1,
+        "load_count": 1,
+        "seed_status": "ok",
+        "note": null
+      }
+    ]
+  },
+  "misaligned_fanout": {
+    "root": [
+      "cva6_example_obi",
+      "i_cva6_top",
+      "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+      "i_cva6_pipeline",
+      "ex_stage_i",
+      "lsu_i",
+      "data_misaligned"
+    ],
+    "bit": null,
+    "kind": "net",
+    "label": "data_misaligned",
+    "direction": "fanout",
+    "stop": "flops",
+    "seed": "net",
+    "seed_bits": 1,
+    "node_count": 1,
+    "node_count_summed_over_bits": false,
+    "cell_count": 0,
+    "counts_by_kind": {
+      "root": 1
+    },
+    "frontier": {
+      "flop_count": 0,
+      "port_count": 0,
+      "blackbox_count": 0,
+      "flops": [],
+      "ports": [],
+      "blackboxes": [],
+      "truncated": false
+    },
+    "counts_by_model": {},
+    "cross_hierarchy": {
+      "root_subtree": [
+        "cva6_example_obi",
+        "i_cva6_top"
+      ],
+      "by_subtree": [],
+      "outside_root_subtree": {
+        "count": 0,
+        "subtrees": [],
+        "examples": []
+      }
+    },
+    "truncated": false,
+    "seed_status": "no_loads",
+    "note": "This bit has no loads in the elaborated netlist.",
+    "seed_diagnostics": [
+      {
+        "bit": null,
+        "driver_count": 1,
+        "load_count": 0,
+        "seed_status": "no_loads",
+        "note": "This bit has no loads in the elaborated netlist.",
+        "drivers": [
+          {
+            "path": [
+              "cva6_example_obi",
+              "i_cva6_top",
+              "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+              "i_cva6_pipeline",
+              "ex_stage_i",
+              "lsu_i",
+              "#1992"
+            ],
+            "model": "naja_mux2__w1",
+            "pin": "Y[0]",
+            "src": "../../core/load_store_unit.sv:675-711"
+          }
+        ],
+        "rtl_reads": [
+          {
+            "src": "../../core/load_store_unit.sv:713",
+            "statement": "if (data_misaligned) begin",
+            "cells": [
+              {
+                "path": [
+                  "cva6_example_obi",
+                  "i_cva6_top",
+                  "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                  "i_cva6_pipeline",
+                  "ex_stage_i",
+                  "lsu_i",
+                  "#1794"
+                ],
+                "model": "naja_mux2__w1",
+                "src": "../../core/load_store_unit.sv:713-742",
+                "follow_up": {
+                  "tool": "trace_cone",
+                  "arguments": {
+                    "path": [
+                      "cva6_example_obi",
+                      "i_cva6_top",
+                      "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                      "i_cva6_pipeline",
+                      "ex_stage_i",
+                      "lsu_i",
+                      "#1794",
+                      "Y"
+                    ],
+                    "bit": 0,
+                    "kind": "term",
+                    "direction": "fanin"
+                  }
+                }
+              },
+              {
+                "path": [
+                  "cva6_example_obi",
+                  "i_cva6_top",
+                  "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                  "i_cva6_pipeline",
+                  "ex_stage_i",
+                  "lsu_i",
+                  "#1795"
+                ],
+                "model": "naja_mux2__w32",
+                "src": "../../core/load_store_unit.sv:713-742",
+                "follow_up": {
+                  "tool": "trace_cone",
+                  "arguments": {
+                    "path": [
+                      "cva6_example_obi",
+                      "i_cva6_top",
+                      "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                      "i_cva6_pipeline",
+                      "ex_stage_i",
+                      "lsu_i",
+                      "#1795",
+                      "Y"
+                    ],
+                    "bit": 31,
+                    "kind": "term",
+                    "direction": "fanin"
+                  }
+                }
+              },
+              {
+                "path": [
+                  "cva6_example_obi",
+                  "i_cva6_top",
+                  "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                  "i_cva6_pipeline",
+                  "ex_stage_i",
+                  "lsu_i",
+                  "#1796"
+                ],
+                "model": "naja_mux2__w2",
+                "src": "../../core/load_store_unit.sv:713-742",
+                "follow_up": {
+                  "tool": "trace_cone",
+                  "arguments": {
+                    "path": [
+                      "cva6_example_obi",
+                      "i_cva6_top",
+                      "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                      "i_cva6_pipeline",
+                      "ex_stage_i",
+                      "lsu_i",
+                      "#1796",
+                      "Y"
+                    ],
+                    "bit": 1,
+                    "kind": "term",
+                    "direction": "fanin"
+                  }
+                }
+              },
+              {
+                "path": [
+                  "cva6_example_obi",
+                  "i_cva6_top",
+                  "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                  "i_cva6_pipeline",
+                  "ex_stage_i",
+                  "lsu_i",
+                  "#1997"
+                ],
+                "model": "naja_bitwise_and__n2_w1",
+                "src": "../../core/load_store_unit.sv:713-742",
+                "follow_up": {
+                  "tool": "trace_cone",
+                  "arguments": {
+                    "path": [
+                      "cva6_example_obi",
+                      "i_cva6_top",
+                      "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                      "i_cva6_pipeline",
+                      "ex_stage_i",
+                      "lsu_i",
+                      "#1997",
+                      "Y"
+                    ],
+                    "bit": 0,
+                    "kind": "term",
+                    "direction": "fanin"
+                  }
+                }
+              },
+              {
+                "path": [
+                  "cva6_example_obi",
+                  "i_cva6_top",
+                  "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                  "i_cva6_pipeline",
+                  "ex_stage_i",
+                  "lsu_i",
+                  "#1998"
+                ],
+                "model": "naja_bitwise_and__n2_w1",
+                "src": "../../core/load_store_unit.sv:713-742",
+                "follow_up": {
+                  "tool": "trace_cone",
+                  "arguments": {
+                    "path": [
+                      "cva6_example_obi",
+                      "i_cva6_top",
+                      "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+                      "i_cva6_pipeline",
+                      "ex_stage_i",
+                      "lsu_i",
+                      "#1998",
+                      "Y"
+                    ],
+                    "bit": 0,
+                    "kind": "term",
+                    "direction": "fanin"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "rtl_reads_truncated": false
+      }
+    ]
+  },
+  "load_unit": [
+    "cva6_example_obi",
+    "i_cva6_top",
+    "cva6_example_obi_i_cva6_top_gen_cva6_i_cva6",
+    "i_cva6_pipeline",
+    "ex_stage_i",
+    "lsu_i",
+    "i_load_unit"
+  ],
+  "stats_lsu": {
+    "root_model": "load_store_unit",
+    "flat_leaves": 7828,
+    "flat_sequential": 50,
+    "flat_register_bits": 668,
+    "flat_register_bits_unknown_instances": 0,
+    "flat_memory_instances": 2,
+    "flat_rom_instances": 0,
+    "flat_ram_instances": 2,
+    "flat_memory_bits": 648,
+    "models": [
+      {
+        "model": "load_store_unit",
+        "assigns": 1584,
+        "leaf_by_model": {
+          "naja_bitwise_or__n2_w1": 117,
+          "naja_eq__w8": 86,
+          "naja_mux2__w1": 17,
+          "naja_bitwise_not__n1_w1": 10,
+          "naja_bitwise_and__n2_w1": 8,
+          "naja_mux2__w2": 8,
+          "naja_eq__w2": 4,
+          "naja_mux2__w32": 4,
+          "naja_eq__w1": 3,
+          "naja_bitwise_and__n8_w1": 2,
+          "naja_mux2__w4": 2,
+          "naja_eq__w4": 2
+        },
+        "children_by_model": {
+          "pmp_data_if": 1,
+          "store_unit": 1,
+          "load_unit": 1,
+          "shift_reg": 2,
+          "lsu_bypass": 1
+        },
+        "flat_leaves": 7828,
+        "flat_sequential": 50,
+        "flat_register_bits": 668,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 2,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 2,
+        "flat_memory_bits": 648
+      },
+      {
+        "model": "store_unit",
+        "assigns": 381,
+        "leaf_by_model": {
+          "naja_bitwise_or__n2_w1": 67,
+          "naja_eq__w8": 57,
+          "naja_mux2__w1": 16,
+          "naja_mux2__w2": 8,
+          "naja_mux2__w4": 7,
+          "naja_dffrn": 7,
+          "naja_bitwise_not__n1_w1": 4,
+          "naja_bitwise_and__n2_w1": 4,
+          "naja_eq__w2": 4,
+          "naja_mux2__w32": 4,
+          "naja_dffs": 4,
+          "naja_lt__w8": 2
+        },
+        "children_by_model": {
+          "store_buffer": 1,
+          "amo_buffer": 1
+        },
+        "flat_leaves": 5662,
+        "flat_sequential": 30,
+        "flat_register_bits": 148,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 2,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 2,
+        "flat_memory_bits": 648
+      },
+      {
+        "model": "store_buffer",
+        "assigns": 1231,
+        "leaf_by_model": {
+          "naja_mux2__w1": 4464,
+          "naja_bitwise_and__n2_w1": 408,
+          "naja_bitwise_xnor__n2_w1": 222,
+          "naja_bitwise_not__n1_w1": 110,
+          "naja_bitwise_or__n2_w1": 27,
+          "naja_eq__w9": 9,
+          "naja_mux2__w3": 8,
+          "naja_mux2__w2": 7,
+          "naja_bitwise_and__n8_w1": 6,
+          "naja_add__w2": 5,
+          "naja_dffrn__w2": 4,
+          "naja_mux2__w34": 3
+        },
+        "children_by_model": {},
+        "flat_leaves": 5294,
+        "flat_sequential": 9,
+        "flat_register_bits": 15,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 2,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 2,
+        "flat_memory_bits": 648
+      },
+      {
+        "model": "pmp_data_if",
+        "assigns": 199,
+        "leaf_by_model": {
+          "naja_mux2__w1": 3,
+          "naja_bitwise_not__n1_w1": 2,
+          "naja_bitwise_and__n2_w1": 2,
+          "naja_mux2__w64": 1,
+          "naja_mux2__w3": 1
+        },
+        "children_by_model": {
+          "pmp": 1
+        },
+        "flat_leaves": 1563,
+        "flat_sequential": 0,
+        "flat_register_bits": 0,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 0,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 0,
+        "flat_memory_bits": 0
+      },
+      {
+        "model": "pmp",
+        "assigns": 265,
+        "leaf_by_model": {
+          "naja_mux2__w1": 25,
+          "naja_bitwise_not__n1_w1": 16,
+          "naja_bitwise_and__n2_w1": 8,
+          "naja_bitwise_and__n2_w3": 8,
+          "naja_eq__w3": 8,
+          "naja_eq__w2": 1
+        },
+        "children_by_model": {
+          "pmp_entry": 8
+        },
+        "flat_leaves": 1554,
+        "flat_sequential": 0,
+        "flat_register_bits": 0,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 0,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 0,
+        "flat_memory_bits": 0
+      },
+      {
+        "model": "load_unit",
+        "assigns": 652,
+        "leaf_by_model": {
+          "naja_bitwise_and__n2_w1": 65,
+          "naja_bitwise_or__n2_w1": 52,
+          "naja_bitwise_not__n1_w1": 44,
+          "naja_mux2__w1": 23,
+          "naja_eq__w8": 17,
+          "naja_bitwise_and__n8_w1": 15,
+          "naja_mux2__w2": 10,
+          "naja_eq__w4": 8,
+          "naja_dffrn": 7,
+          "naja_mux2__w32": 6,
+          "naja_mux2__w24": 6,
+          "naja_mux2__w3": 4
+        },
+        "children_by_model": {
+          "lzc": 1
+        },
+        "flat_leaves": 298,
+        "flat_sequential": 16,
+        "flat_register_bits": 276,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 0,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 0,
+        "flat_memory_bits": 0
+      },
+      {
+        "model": "pmp_entry",
+        "assigns": 176,
+        "leaf_by_model": {
+          "naja_mux2__w7": 8,
+          "naja_mux2__w34": 6,
+          "naja_add__w7": 4,
+          "naja_mux2__w32": 4,
+          "naja_eq__w2": 3,
+          "naja_shift__w34_c7_r0_a0": 3,
+          "naja_mux2__w1": 3,
+          "naja_bitwise_and__n2_w32": 2,
+          "naja_lt__w34": 2,
+          "naja_bitwise_and__n2_w1": 2,
+          "naja_bitwise_not__n1_w32": 1,
+          "naja_bitwise_and__n2_w34": 1
+        },
+        "children_by_model": {
+          "lzc__WIDTH_34__CNT_WIDTH_6": 1
+        },
+        "flat_leaves": 186,
+        "flat_sequential": 0,
+        "flat_register_bits": 0,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 0,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 0,
+        "flat_memory_bits": 0
+      },
+      {
+        "model": "amo_buffer",
+        "assigns": 276,
+        "leaf_by_model": {
+          "naja_bitwise_and__n2_w1": 74,
+          "naja_bitwise_not__n1_w1": 37,
+          "naja_bitwise_or__n2_w1": 5,
+          "naja_eq__w2": 3,
+          "naja_mux2__w1": 3,
+          "naja_mux2__w4": 2,
+          "naja_bitwise_and__n4_w1": 1,
+          "naja_mux2__w2": 1,
+          "naja_shift__w7_c2_r0_a0": 1,
+          "naja_dffrn": 1,
+          "naja_mux2__w32": 1
+        },
+        "children_by_model": {
+          "cva6_fifo_v3": 1
+        },
+        "flat_leaves": 178,
+        "flat_sequential": 5,
+        "flat_register_bits": 77,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 0,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 0,
+        "flat_memory_bits": 0
+      },
+      {
+        "model": "lzc__WIDTH_34__CNT_WIDTH_6",
+        "assigns": 637,
+        "leaf_by_model": {
+          "naja_bitwise_or__n2_w1": 48,
+          "naja_eq__w1": 48,
+          "naja_mux2__w6": 48,
+          "naja_bitwise_not__n1_w1": 1
+        },
+        "children_by_model": {},
+        "flat_leaves": 145,
+        "flat_sequential": 0,
+        "flat_register_bits": 0,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 0,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 0,
+        "flat_memory_bits": 0
+      },
+      {
+        "model": "cva6_fifo_v3",
+        "assigns": 6,
+        "leaf_by_model": {
+          "naja_bitwise_and__n2_w1": 15,
+          "naja_mux2__w1": 9,
+          "naja_mux2__w2": 4,
+          "naja_bitwise_not__n1_w1": 3,
+          "naja_add__w1": 3,
+          "naja_eq__w2": 2,
+          "naja_eq__w1": 2,
+          "naja_mux2__w72": 2,
+          "naja_dffrn": 2,
+          "naja_add__w2": 1,
+          "naja_sub__w2": 1,
+          "naja_table_select__w72_d1_a1": 1
+        },
+        "children_by_model": {},
+        "flat_leaves": 49,
+        "flat_sequential": 4,
+        "flat_register_bits": 76,
+        "flat_register_bits_unknown_instances": 0,
+        "flat_memory_instances": 0,
+        "flat_rom_instances": 0,
+        "flat_ram_instances": 0,
+        "flat_memory_bits": 0
+      }
+    ],
+    "total_models": 13,
+    "count": 10,
+    "next_cursor": "10",
+    "has_more": true
+  }
+}

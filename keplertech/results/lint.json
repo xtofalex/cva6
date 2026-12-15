@@ -1,0 +1,426 @@
+{
+  "cv32a60x": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        18,
+        17
+      ]
+    }
+  },
+  "cv32a65x": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        19,
+        18
+      ]
+    }
+  },
+  "cv64a6_openpiton": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        196,
+        195
+      ],
+      "verilator:WIDTHTRUNC": [
+        76,
+        75
+      ]
+    }
+  },
+  "fpga_linux_cv32a6": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        61,
+        59
+      ],
+      "verilator:WIDTHTRUNC": [
+        55,
+        54
+      ]
+    }
+  },
+  "fpga_linux_cv64a6": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        208,
+        207
+      ],
+      "verilator:WIDTHTRUNC": [
+        74,
+        73
+      ]
+    }
+  },
+  "profile_perf32_axi": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        121,
+        119
+      ],
+      "verilator:WIDTHTRUNC": [
+        65,
+        64
+      ]
+    }
+  },
+  "profile_perf32_obi": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        102,
+        100
+      ],
+      "verilator:WIDTHTRUNC": [
+        50,
+        49
+      ]
+    }
+  },
+  "profile_perf64_axi": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        207,
+        206
+      ],
+      "verilator:WIDTHTRUNC": [
+        79,
+        78
+      ]
+    }
+  },
+  "profile_rva20s64": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        191,
+        190
+      ],
+      "verilator:WIDTHTRUNC": [
+        73,
+        72
+      ]
+    }
+  },
+  "profile_rva22s64": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        191,
+        190
+      ],
+      "verilator:WIDTHTRUNC": [
+        73,
+        72
+      ]
+    }
+  },
+  "profile_rva23s64": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        191,
+        190
+      ],
+      "verilator:WIDTHTRUNC": [
+        73,
+        72
+      ]
+    }
+  },
+  "profile_rvi20u32": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        18,
+        17
+      ]
+    }
+  },
+  "profile_rvi20u64": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHTRUNC": [
+        18,
+        17
+      ]
+    }
+  },
+  "profile_rvm23u32": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        39,
+        38
+      ]
+    }
+  },
+  "profile_tinyc32": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        19,
+        18
+      ]
+    }
+  },
+  "summit_barredesecrins": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        37,
+        36
+      ],
+      "verilator:WIDTHTRUNC": [
+        23,
+        22
+      ]
+    }
+  },
+  "summit_dammastock": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        82,
+        81
+      ]
+    }
+  },
+  "summit_dentblanche": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        79,
+        78
+      ],
+      "verilator:WIDTHTRUNC": [
+        38,
+        37
+      ]
+    }
+  },
+  "summit_dom": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        218,
+        217
+      ],
+      "verilator:WIDTHTRUNC": [
+        80,
+        79
+      ]
+    }
+  },
+  "summit_eiger": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        39,
+        38
+      ]
+    }
+  },
+  "summit_finsteraarhorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHTRUNC": [
+        33,
+        32
+      ]
+    }
+  },
+  "summit_galenstock": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        62,
+        61
+      ]
+    }
+  },
+  "summit_grandcombin": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHTRUNC": [
+        70,
+        69
+      ]
+    }
+  },
+  "summit_grandesjorasses": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        220,
+        219
+      ],
+      "verilator:WIDTHTRUNC": [
+        80,
+        79
+      ]
+    }
+  },
+  "summit_grandparadis": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHTRUNC": [
+        24,
+        23
+      ]
+    }
+  },
+  "summit_lyskamm": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        97,
+        96
+      ],
+      "verilator:WIDTHTRUNC": [
+        39,
+        38
+      ]
+    }
+  },
+  "summit_matterhorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        79,
+        78
+      ],
+      "verilator:WIDTHTRUNC": [
+        38,
+        37
+      ]
+    }
+  },
+  "summit_monterosa": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHTRUNC": [
+        67,
+        66
+      ]
+    }
+  },
+  "summit_nadelhorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHTRUNC": [
+        35,
+        34
+      ]
+    }
+  },
+  "summit_oldenhorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        83,
+        82
+      ]
+    }
+  },
+  "summit_pilatus": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        123,
+        122
+      ]
+    }
+  },
+  "summit_pizpalue": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        106,
+        105
+      ]
+    }
+  },
+  "summit_saentis": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        105,
+        104
+      ]
+    }
+  },
+  "summit_titlis": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        60,
+        59
+      ]
+    }
+  },
+  "summit_toedi": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        61,
+        60
+      ]
+    }
+  },
+  "summit_weisshorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        79,
+        78
+      ],
+      "verilator:WIDTHTRUNC": [
+        38,
+        37
+      ]
+    }
+  }
+}
