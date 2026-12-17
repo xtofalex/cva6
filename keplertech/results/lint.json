@@ -1,0 +1,277 @@
+{
+  "cv32a60x": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "cv32a65x": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "cv64a6_openpiton": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        196,
+        198
+      ]
+    }
+  },
+  "fpga_linux_cv32a6": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "fpga_linux_cv64a6": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        208,
+        210
+      ]
+    }
+  },
+  "profile_perf32_axi": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "profile_perf32_obi": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "profile_perf64_axi": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        207,
+        209
+      ]
+    }
+  },
+  "profile_rva20s64": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        191,
+        193
+      ]
+    }
+  },
+  "profile_rva22s64": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        191,
+        193
+      ]
+    }
+  },
+  "profile_rva23s64": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        191,
+        193
+      ]
+    }
+  },
+  "profile_rvi20u32": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "profile_rvi20u64": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        35,
+        37
+      ]
+    }
+  },
+  "profile_rvm23u32": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "profile_tinyc32": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_barredesecrins": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        37,
+        39
+      ]
+    }
+  },
+  "summit_dammastock": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_dentblanche": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        79,
+        81
+      ]
+    }
+  },
+  "summit_dom": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        218,
+        220
+      ]
+    }
+  },
+  "summit_eiger": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_finsteraarhorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        54,
+        56
+      ]
+    }
+  },
+  "summit_galenstock": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_grandcombin": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        168,
+        170
+      ]
+    }
+  },
+  "summit_grandesjorasses": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        220,
+        222
+      ]
+    }
+  },
+  "summit_grandparadis": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        52,
+        54
+      ]
+    }
+  },
+  "summit_lyskamm": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        97,
+        99
+      ]
+    }
+  },
+  "summit_matterhorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        79,
+        81
+      ]
+    }
+  },
+  "summit_monterosa": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        167,
+        169
+      ]
+    }
+  },
+  "summit_nadelhorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        57,
+        59
+      ]
+    }
+  },
+  "summit_oldenhorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_pilatus": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_pizpalue": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_saentis": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_titlis": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_toedi": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {}
+  },
+  "summit_weisshorn": {
+    "baseline_gate_ref": "pass",
+    "baseline_gate_cand": "pass",
+    "ref_to_cand": {
+      "verilator:WIDTHEXPAND": [
+        79,
+        81
+      ]
+    }
+  }
+}

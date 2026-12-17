@@ -1,0 +1,37 @@
+{
+  "target_area": "fpga_linux_cv32a6",
+  "cells": {
+    "ref": 3961,
+    "cand (the commit)": 4118,
+    "shift_guards_only": 4126,
+    "result_guard_only": 4059,
+    "both": 3956
+  },
+  "both_vs_ref_all_ops": {
+    "fpga_linux_cv32a6": {
+      "status": "equivalent",
+      "mismatches": "()"
+    },
+    "fpga_linux_cv64a6": {
+      "status": "equivalent",
+      "mismatches": "()"
+    }
+  },
+  "diff": "results/alu_guarded.diff",
+  "lint_ref_cand_variant": {
+    "fpga_linux_cv64a6": {
+      "gate": "pass",
+      "ref_cand_variant": {
+        "verilator:WIDTHEXPAND": [
+          208,
+          210,
+          208
+        ]
+      }
+    },
+    "fpga_linux_cv32a6": {
+      "gate": "pass",
+      "ref_cand_variant": {}
+    }
+  }
+}

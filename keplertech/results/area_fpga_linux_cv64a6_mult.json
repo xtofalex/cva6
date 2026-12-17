@@ -1,0 +1,55 @@
+{
+  "target": "fpga_linux_cv64a6",
+  "design": "mult",
+  "versions": {
+    "najaeda": "0.8.12",
+    "kepler-formal": "1.4.0",
+    "naja-scope": "0.4.0",
+    "naja-schematic": "0.6.3",
+    "naja used by kepler-formal": "0.8.12 (62a2c65)",
+    "yosys": "Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)"
+  },
+  "ref": {
+    "cells": 36376,
+    "by_type": {
+      "$_ANDNOT_": 407,
+      "$_AND_": 6926,
+      "$_DFFE_PN0P_": 207,
+      "$_DFF_PN0_": 201,
+      "$_DFF_PN1_": 6,
+      "$_MUX_": 1032,
+      "$_NAND_": 14696,
+      "$_NOR_": 308,
+      "$_NOT_": 142,
+      "$_ORNOT_": 286,
+      "$_OR_": 594,
+      "$_XNOR_": 2483,
+      "$_XOR_": 9088
+    },
+    "seconds": 191.9
+  },
+  "cand": {
+    "cells": 36376,
+    "by_type": {
+      "$_ANDNOT_": 407,
+      "$_AND_": 6926,
+      "$_DFFE_PN0P_": 207,
+      "$_DFF_PN0_": 201,
+      "$_DFF_PN1_": 6,
+      "$_MUX_": 1032,
+      "$_NAND_": 14696,
+      "$_NOR_": 308,
+      "$_NOT_": 142,
+      "$_ORNOT_": 286,
+      "$_OR_": 594,
+      "$_XNOR_": 2483,
+      "$_XOR_": 9088
+    },
+    "seconds": 169.0
+  },
+  "cells_ref_cand": [
+    36376,
+    36376
+  ],
+  "delta_by_type_ref_cand": {}
+}

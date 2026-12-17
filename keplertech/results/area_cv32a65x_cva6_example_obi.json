@@ -1,0 +1,110 @@
+{
+  "target": "cv32a65x",
+  "design": "cva6_example_obi",
+  "versions": {
+    "najaeda": "0.8.12",
+    "kepler-formal": "1.4.0",
+    "naja-scope": "0.4.0",
+    "naja-schematic": "0.6.3",
+    "naja used by kepler-formal": "0.8.12 (62a2c65)",
+    "yosys": "Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)"
+  },
+  "ref": {
+    "cells": 32568,
+    "by_type": {
+      "$_ANDNOT_": 1159,
+      "$_AND_": 6711,
+      "$_DFFE_PN0N_": 29,
+      "$_DFFE_PN0P_": 902,
+      "$_DFF_PN0_": 639,
+      "$_DFF_PN1_": 8,
+      "$_MUX_": 4244,
+      "$_NAND_": 11374,
+      "$_NOR_": 567,
+      "$_NOT_": 351,
+      "$_ORNOT_": 997,
+      "$_OR_": 1677,
+      "$_XNOR_": 1174,
+      "$_XOR_": 2736
+    },
+    "seconds": 217.1
+  },
+  "cand": {
+    "cells": 32700,
+    "by_type": {
+      "$_ANDNOT_": 1118,
+      "$_AND_": 6630,
+      "$_DFFE_PN0N_": 29,
+      "$_DFFE_PN0P_": 905,
+      "$_DFF_PN0_": 645,
+      "$_DFF_PN1_": 7,
+      "$_MUX_": 4325,
+      "$_NAND_": 11389,
+      "$_NOR_": 581,
+      "$_NOT_": 401,
+      "$_ORNOT_": 1054,
+      "$_OR_": 1697,
+      "$_XNOR_": 1122,
+      "$_XOR_": 2797
+    },
+    "seconds": 121.2
+  },
+  "cells_ref_cand": [
+    32568,
+    32700
+  ],
+  "delta_by_type_ref_cand": {
+    "$_ANDNOT_": [
+      1159,
+      1118
+    ],
+    "$_AND_": [
+      6711,
+      6630
+    ],
+    "$_DFFE_PN0P_": [
+      902,
+      905
+    ],
+    "$_DFF_PN0_": [
+      639,
+      645
+    ],
+    "$_DFF_PN1_": [
+      8,
+      7
+    ],
+    "$_MUX_": [
+      4244,
+      4325
+    ],
+    "$_NAND_": [
+      11374,
+      11389
+    ],
+    "$_NOR_": [
+      567,
+      581
+    ],
+    "$_NOT_": [
+      351,
+      401
+    ],
+    "$_ORNOT_": [
+      997,
+      1054
+    ],
+    "$_OR_": [
+      1677,
+      1697
+    ],
+    "$_XNOR_": [
+      1174,
+      1122
+    ],
+    "$_XOR_": [
+      2736,
+      2797
+    ]
+  }
+}

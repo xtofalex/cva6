@@ -1,0 +1,3 @@
+build/
+# per-target whole-core results; scripts/core_summary.py merges them into results/sec_core.json
+results/sec_core_*.json

@@ -1,0 +1,30 @@
+--- a/core/alu.sv
++++ b/core/alu.sv
+@@ -160,9 +160,9 @@
+ 
+   assign shift_amt = operand_b;
+ 
+-  assign shift_left = (fu_data_i.operation == SLL) | (fu_data_i.operation == SLLW);
+-
+-  assign shift_arithmetic = (fu_data_i.operation == SRA) | (fu_data_i.operation == SRAW);
++  assign shift_left = (fu_data_i.operation == SLL) | (CVA6Cfg.IS_XLEN64 && fu_data_i.operation == SLLW);
++
++  assign shift_arithmetic = (fu_data_i.operation == SRA) | (CVA6Cfg.IS_XLEN64 && fu_data_i.operation == SRAW);
+ 
+   // right shifts, we let the synthesizer optimize this
+   logic [CVA6Cfg.XLEN:0] shift_op_a_64;
+@@ -301,11 +301,11 @@
+     result_o = '0;
+     unique case (fu_data_i.operation)
+       // Add word: Ignore the upper bits and sign extend to 64 bit
+-      ADDW, SUBW: result_o = $signed(adder_result[31:0]);
+-      SH1ADDUW, SH2ADDUW, SH3ADDUW: result_o = adder_result;
++      ADDW, SUBW: if (CVA6Cfg.IS_XLEN64) result_o = CVA6Cfg.XLEN'($signed(adder_result[31:0]));
++      SH1ADDUW, SH2ADDUW, SH3ADDUW: if (CVA6Cfg.IS_XLEN64) result_o = adder_result;
+       // Shifts 32 bit
+       SLLW, SRLW, SRAW:
+-      result_o = $signed(shift_result32[31:0]);
++      if (CVA6Cfg.IS_XLEN64) result_o = CVA6Cfg.XLEN'($signed(shift_result32[31:0]));
+       // Standard Operations
+       ANDL, ANDN: result_o = operand_a & operand_b_neg[CVA6Cfg.XLEN:1];
+       ORL, ORN: result_o = operand_a | operand_b_neg[CVA6Cfg.XLEN:1];
